@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 import ruleRoutes from './routes/ruleRoutes.js';
+import activityRoutes from './routes/activityRoutes.js';
 import { config } from './config/index.js';
 import { initThemeFilenameMap } from './utils/themeUtils.js';
 
@@ -26,6 +27,7 @@ app.use(express.json());
 
 // API 路由
 app.use('/api', ruleRoutes);
+app.use('/api/activities', activityRoutes);
 
 // 转换接口
 app.post('/convert', (req, res) => {
@@ -50,4 +52,4 @@ function htmlTemplate(content, style = 'default') {
     }).join('\n');
 }
 
-export default app; 
+export default app;

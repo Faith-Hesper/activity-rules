@@ -1,0 +1,146 @@
+/* 修改styles.css */
+/* styles.css 新增样式 */
+/* 活动主题筛选标签 (与规则库统一) */
+#activity-theme-filter {
+  display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 二级分组标题 */
+.subgroup-header {
+  display: flex;
+  align-items: center;
+  margin: 25px 0 15px;
+  padding-left: 15px;
+  border-left: 3px solid var(--primary-color);
+}
+
+.subgroup-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.subgroup-count {
+  background: rgba(52, 152, 219, 0.1);
+  color: var(--primary-color);
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+/* 活动卡片 (与规则卡片统一) */
+.activity-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.activity-meta {
+  display: flex;
+  gap: 15px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* 添加在.activity-item之后 */
+.activity-group {
+  margin-bottom: 30px;
+}
+
+.activity-group-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.activity-group-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-right: 15px;
+  position: relative;
+  padding-left: 28px;
+}
+
+.activity-group-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: var(--primary-color);
+  border-radius: 4px;
+}
+
+.activity-group-badge {
+  background-color: rgba(52, 152, 219, 0.1);
+  color: var(--primary-color);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* 优化子活动样式 */
+.sub-activity {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+  border-left: 3px solid var(--primary-color);
+}
+
+.sub-activity:hover {
+  transform: translateX(4px);
+}
+
+.sub-activity h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.sub-activity-type {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.rule-preview {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+  background-color: #f8f9fa;
+  padding: 12px;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+/* 增加卡片间距 */
+#activity-sections {
+  display: grid;
+  gap: 20px;
+}

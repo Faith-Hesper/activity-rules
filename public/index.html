@@ -6,18 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>规则编辑器</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/activity.css">
 </head>
 
 <body>
     <header>
         <h2>活动规则管理系统</h2>
     </header>
-    
+
     <div class="tabs">
         <div class="tab active" data-tab="editor">编辑规则</div>
         <div class="tab" data-tab="library">规则库</div>
+        <div class="tab" data-tab="activity">活动库</div>
     </div>
-
+    <div class="main-panel">
     <div class="panel active" id="editor-panel">
         <div class="form-group">
             <label for="rule-theme">活动主题</label>
@@ -28,7 +30,7 @@
             <label for="rule-title">活动名称</label>
             <input type="text" id="rule-title" placeholder="输入活动名称">
         </div>
-        
+
         <div class="form-group style-selector">
             <label>规则样式：</label>
             <select id="rule-style">
@@ -37,7 +39,7 @@
                 <option value="orange">活力橙</option>
             </select>
         </div>
-        
+
         <div class="editor-container">
             <div>
                 <textarea id="input" placeholder="请直接粘贴Word文档内容到这里..."></textarea>
@@ -46,13 +48,15 @@
                     <button onclick="saveRule()">保存到规则库</button>
                     <button onclick="copyContent()" class="secondary icon-button">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         复制文本
                     </button>
                     <button onclick="copyHtml()" class="success icon-button">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         复制HTML
                     </button>
@@ -63,11 +67,30 @@
     </div>
 
     <div class="panel" id="library-panel">
+        <div class="panel" id="activity-panel">
+            <div class="search-container">
+                <input type="text" id="activity-search" placeholder="搜索活动名称或主题..." class="search-input">
+                <button onclick="searchActivities()" class="search-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        width="16" height="16">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="theme-filter" id="activity-filter">
+                <span style="margin-right: 10px;font-weight: 500;">按主题筛选：</span>
+                <div class="theme-tag active" data-theme="all">全部</div>
+            </div>
+    
+        </div>
         <div class="search-container">
             <input type="text" id="rule-search" placeholder="搜索规则标题或内容..." class="search-input">
             <button onclick="searchRules()" class="search-button">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                    height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
             </button>
         </div>
@@ -76,558 +99,25 @@
             <div class="theme-tag active" data-theme="all">全部</div>
             <!-- 这里会动态添加主题标签 -->
         </div>
-        
+
         <div id="theme-sections">
             <!-- 主题分组在这里动态生成 -->
         </div>
     </div>
 
+    <div class="panel" id="activity-panel">
+        <!-- 添加主题过滤 -->
+    <div class="activity-theme-filter" id="activity-theme-filter">
+        <span style="margin-right: 10px;font-weight: 500;">活动主题：</span>
+        <div class="theme-tag active" data-theme="all">全部</div>
+    </div>
+        <div id="activity-sections"></div>
+        <!-- 动态生成活动列表 -->
+    </div>
+</div>
     <div class="toast"></div>
-    
-    <script>
-        const toast = document.querySelector('.toast');
-        let themes = [];
-        let currentTheme = 'all';
-        let currentHtml = '';
-        let currentStyle = 'default';
 
-        // 初始化
-        window.addEventListener('DOMContentLoaded', () => {
-            loadThemes();
-            
-            // 监听样式选择器变化
-            document.getElementById('rule-style').addEventListener('change', function() {
-                currentStyle = this.value;
-                if (currentHtml) {
-                    applyStyle(currentHtml);
-                }
-            });
-        });
-
-        // 获取所有主题
-        async function loadThemes() {
-            try {
-                const response = await fetch('/api/themes');
-                themes = await response.json();
-                
-                // 更新主题选择列表
-                updateThemeList();
-                
-                // 填充主题过滤器
-                const themeFilter = document.getElementById('theme-filter');
-                themeFilter.innerHTML = ''; // 清空现有标签
-                
-                // 添加"全部"标签
-                const allTag = document.createElement('div');
-                allTag.className = 'theme-tag active';
-                allTag.dataset.theme = 'all';
-                allTag.textContent = '全部';
-                allTag.addEventListener('click', () => {
-                    filterRulesByTheme('all');
-                });
-                themeFilter.appendChild(allTag);
-                
-                // 添加其他主题标签
-                themes.forEach(theme => {
-                    const themeTag = document.createElement('div');
-                    themeTag.className = 'theme-tag';
-                    themeTag.dataset.theme = theme;
-                    themeTag.textContent = theme;
-                    themeTag.addEventListener('click', () => {
-                        filterRulesByTheme(theme);
-                    });
-                    themeFilter.appendChild(themeTag);
-                });
-            } catch (error) {
-                showToast('加载主题失败：' + error.message);
-            }
-        }
-
-        // 更新主题数据列表
-        function updateThemeList() {
-            const themeList = document.getElementById('theme-list');
-            themeList.innerHTML = '';
-            themes.forEach(theme => {
-                const option = document.createElement('option');
-                option.value = theme;
-                themeList.appendChild(option);
-            });
-        }
-
-        // 切换标签页
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById(`${tab.dataset.tab}-panel`).classList.add('active');
-                
-                if (tab.dataset.tab === 'library') {
-                    loadRulesByTheme();
-                }
-            });
-        });
-
-        // 过滤规则
-        function filterRulesByTheme(theme) {
-            currentTheme = theme;
-            
-            // 更新主题标签状态
-            document.querySelectorAll('.theme-tag').forEach(tag => {
-                tag.classList.remove('active');
-                if (tag.dataset.theme === theme) {
-                    tag.classList.add('active');
-                }
-            });
-            
-            // 重新加载规则
-            loadRulesByTheme();
-        }
-
-        // 为HTML添加样式类
-        function applyStyle(html) {
-            const previewEl = document.getElementById('preview');
-            
-            // 清除旧的样式类
-            previewEl.classList.remove('style-default', 'style-blue', 'style-orange');
-            
-            // 设置HTML内容
-            previewEl.innerHTML = html;
-            currentHtml = html;
-        }
-
-        // 复制文本到剪贴板
-        async function copyTextToClipboard(text) {
-            try {
-                await navigator.clipboard.writeText(text);
-                return true;
-            } catch (err) {
-                console.error('复制到剪贴板失败: ', err);
-                return false;
-            }
-        }
-
-        // 复制当前编辑器中的规则内容（纯文本）
-        async function copyContent() {
-            const content = document.getElementById('input').value.trim();
-            if (!content) {
-                showToast('没有可复制的内容');
-                return;
-            }
-
-            if (await copyTextToClipboard(content)) {
-                showToast('文本已复制到剪贴板');
-            } else {
-                showToast('复制失败，请手动复制');
-            }
-        }
-
-        // 复制当前编辑器中的HTML内容
-        async function copyHtml() {
-            if (!currentHtml) {
-                showToast('请先生成预览');
-                return;
-            }
-
-            // 直接复制预览中的HTML内容
-            let htmlToCopy = currentHtml;
-            
-            if (await copyTextToClipboard(htmlToCopy)) {
-                showToast('HTML已复制到剪贴板');
-            } else {
-                showToast('复制失败，请手动复制');
-            }
-        }
-
-        // 复制特定规则的HTML内容
-        async function copyRuleHtml(id) {
-            try {
-                const response = await fetch(`/api/rules/${id}`);
-                const rule = await response.json();
-                
-                // 直接使用规则的HTML内容，其中已包含样式类
-                let htmlToCopy = rule.html;
-                
-                if (await copyTextToClipboard(htmlToCopy)) {
-                    showToast('HTML已复制到剪贴板');
-                } else {
-                    showToast('复制失败，请手动复制');
-                }
-            } catch (error) {
-                showToast('获取规则失败：' + error.message);
-            }
-        }
-
-        // 复制特定规则内容（纯文本）
-        async function copyRuleText(id) {
-            try {
-                const response = await fetch(`/api/rules/${id}`);
-                const rule = await response.json();
-                
-                if (await copyTextToClipboard(rule.content)) {
-                    showToast('文本已复制到剪贴板');
-                } else {
-                    showToast('复制失败，请手动复制');
-                }
-            } catch (error) {
-                showToast('获取规则失败：' + error.message);
-            }
-        }
-
-        async function convertContent() {
-            const text = document.getElementById('input').value;
-            if (!text.trim()) {
-                showToast('请先输入规则内容');
-                return;
-            }
-
-            try {
-                const response = await fetch('/convert', {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'text/plain',
-                        'X-Rule-Style': currentStyle  // 传递当前样式
-                    },
-                    body: text
-                });
-                const html = await response.text();
-                applyStyle(html);
-                showToast('预览已生成');
-            } catch (error) {
-                showToast('转换失败：' + error.message);
-            }
-        }
-
-        async function saveRule() {
-            const title = document.getElementById('rule-title').value.trim();
-            const theme = document.getElementById('rule-theme').value.trim();
-            const content = document.getElementById('input').value.trim();
-            const style = currentStyle; // 获取当前样式
-
-            if (!title) {
-                return showToast('请输入活动名称');
-            }
-            if (!content) {
-                return showToast('请输入规则内容');
-            }
-
-            try {
-                const response = await fetch('/api/rules', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ title, theme, content, style }) // 添加样式信息
-                });
-
-                if (response.ok) {
-                    const result = await response.json();
-                    
-                    // 更新主题列表
-                    if (theme && !themes.includes(theme)) {
-                        themes.push(theme);
-                        updateThemeList();
-                        
-                        // 添加主题过滤器标签
-                        const themeFilter = document.getElementById('theme-filter');
-                        const themeTag = document.createElement('div');
-                        themeTag.className = 'theme-tag';
-                        themeTag.dataset.theme = theme;
-                        themeTag.textContent = theme;
-                        themeTag.addEventListener('click', () => {
-                            filterRulesByTheme(theme);
-                        });
-                        themeFilter.appendChild(themeTag);
-                    }
-                    
-                    document.getElementById('rule-title').value = '';
-                    // document.getElementById('rule-theme').value = '';
-                    document.getElementById('input').value = '';
-                    document.getElementById('preview').innerHTML = '';
-                    currentHtml = '';
-                    
-                    // 根据是否更新显示不同消息
-                    if (result.updated) {
-                        showToast('规则已更新');
-                    } else {
-                        showToast('规则已保存到库中');
-                    }
-                } else {
-                    const error = await response.json();
-                    showToast('保存失败：' + error.error);
-                }
-            } catch (error) {
-                showToast('保存失败：' + error.message);
-            }
-        }
-
-        async function loadRulesByTheme() {
-            try {
-                // 默认加载全部规则，按主题分组
-                const response = await fetch('/api/rules');
-                const rules = await response.json();
-                
-                // 按主题分组规则
-                const rulesByTheme = {};
-                rules.forEach(rule => {
-                    const theme = rule.theme || '未分类';
-                    if (!rulesByTheme[theme]) {
-                        rulesByTheme[theme] = [];
-                    }
-                    rulesByTheme[theme].push(rule);
-                });
-                
-                // 渲染主题分组
-                const themeSections = document.getElementById('theme-sections');
-                themeSections.innerHTML = '';
-                
-                // 如果没有规则，显示空状态
-                if (rules.length === 0) {
-                    themeSections.innerHTML = `
-                        <div class="empty-state">
-                            <p>暂无保存的规则</p>
-                            <p>可以在"编辑规则"标签页中创建规则</p>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                // 如果当前主题不是"全部"，则只显示当前主题的规则
-                if (currentTheme !== 'all') {
-                    const themeRules = rulesByTheme[currentTheme] || [];
-                    if (themeRules.length === 0) {
-                        themeSections.innerHTML = `
-                            <div class="empty-state">
-                                <p>当前主题下暂无规则</p>
-                            </div>
-                        `;
-                        return;
-                    }
-                    
-                    const themeSection = document.createElement('div');
-                    themeSection.className = 'theme-section';
-                    themeSection.innerHTML = `
-                        <h3>${currentTheme} (${themeRules.length})</h3>
-                        <div class="rule-list" id="rule-list-current"></div>
-                    `;
-                    
-                    themeSections.appendChild(themeSection);
-                    
-                    // 生成规则卡片
-                    const ruleList = themeSection.querySelector('.rule-list');
-                    themeRules.forEach(rule => {
-                        renderRuleCard(rule, ruleList);
-                    });
-                } else {
-                    // 遍历每个主题创建分组
-                    Object.keys(rulesByTheme).sort().forEach(theme => {
-                        const themeSection = document.createElement('div');
-                        themeSection.className = 'theme-section';
-                        
-                        const themeRules = rulesByTheme[theme];
-                        themeSection.innerHTML = `
-                            <h3>${theme} (${themeRules.length})</h3>
-                            <div class="rule-list" id="rule-list-${theme.replace(/\s+/g, '-')}"></div>
-                        `;
-                        
-                        themeSections.appendChild(themeSection);
-                        
-                        // 生成规则卡片
-                        const ruleList = themeSection.querySelector('.rule-list');
-                        themeRules.forEach(rule => {
-                            renderRuleCard(rule, ruleList);
-                        });
-                    });
-                }
-            } catch (error) {
-                showToast('加载规则失败：' + error.message);
-            }
-        }
-
-        function renderRuleCard(rule, container) {
-            const ruleElement = document.createElement('div');
-            ruleElement.className = 'rule-item';
-            ruleElement.dataset.style = rule.style || 'default';
-            
-            // 修改日期格式，精确到秒
-            const date = new Date(rule.createdAt).toLocaleString('zh-CN', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            });
-            
-            const previewContent = rule.content.length > 80 ? rule.content.substring(0, 80) + '...' : rule.content;
-            
-            ruleElement.innerHTML = `
-                <div class="rule-title">${rule.title}</div>
-                <div class="rule-theme">${rule.theme || '未分类'}</div>
-                <div class="rule-content">${previewContent}</div>
-                <div class="rule-date">创建时间: ${date}</div>
-                <div class="rule-actions">
-                    <button onclick="loadRule('${rule.id}')">使用此规则</button>
-                    <div class="copy-buttons">
-                        <button class="secondary icon-button" onclick="copyRuleText('${rule.id}')">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
-                            复制文本
-                        </button>
-                        <button class="success icon-button" onclick="copyRuleHtml('${rule.id}')">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
-                            复制HTML
-                        </button>
-                    </div>
-                    <button class="danger" onclick="deleteRule('${rule.id}')">删除</button>
-                </div>
-            `;
-            
-            container.appendChild(ruleElement);
-        }
-
-        async function loadRule(id) {
-            try {
-                const response = await fetch(`/api/rules/${id}`);
-                const rule = await response.json();
-                
-                document.getElementById('rule-title').value = rule.title;
-                document.getElementById('rule-theme').value = rule.theme || '';
-                document.getElementById('input').value = rule.content;
-                
-                // 设置样式选择器为保存的样式
-                if (rule.style) {
-                    currentStyle = rule.style;
-                    document.getElementById('rule-style').value = rule.style;
-                }
-                
-                applyStyle(rule.html);
-                
-                // 切换到编辑器标签页
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-                document.querySelector('.tab[data-tab="editor"]').classList.add('active');
-                document.getElementById('editor-panel').classList.add('active');
-                
-                showToast('规则已加载');
-            } catch (error) {
-                showToast('加载规则失败：' + error.message);
-            }
-        }
-
-        async function deleteRule(id) {
-            if (!confirm('确定要删除这条规则吗？')) {
-                return;
-            }
-            
-            try {
-                const response = await fetch(`/api/rules/${id}`, {
-                    method: 'DELETE'
-                });
-                
-                if (response.ok) {
-                    showToast('规则已删除');
-                    // 重新加载规则和主题
-                    loadRulesByTheme();
-                    loadThemes();
-                } else {
-                    const error = await response.json();
-                    showToast('删除失败：' + error.error);
-                }
-            } catch (error) {
-                showToast('删除失败：' + error.message);
-            }
-        }
-
-        function showToast(content) {
-            toast.innerText = content;
-            toast.style.display = 'block';
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 2000);
-        }
-
-        // 自动监听粘贴事件
-        document.getElementById('input').addEventListener('paste', (e) => {
-            setTimeout(() => {
-                convertContent();
-            }, 100);
-        });
-
-        // 添加搜索功能
-        async function searchRules() {
-            const searchText = document.getElementById('rule-search').value.trim().toLowerCase();
-            if (!searchText) {
-                loadRulesByTheme();
-                return;
-            }
-
-            try {
-                const response = await fetch('/api/rules');
-                const rules = await response.json();
-                
-                // 过滤规则
-                const filteredRules = rules.filter(rule => 
-                    rule.title.toLowerCase().includes(searchText) || 
-                    rule.content.toLowerCase().includes(searchText)
-                );
-                
-                // 按主题分组
-                const rulesByTheme = {};
-                filteredRules.forEach(rule => {
-                    const theme = rule.theme || '未分类';
-                    if (!rulesByTheme[theme]) {
-                        rulesByTheme[theme] = [];
-                    }
-                    rulesByTheme[theme].push(rule);
-                });
-                
-                // 渲染结果
-                const themeSections = document.getElementById('theme-sections');
-                themeSections.innerHTML = '';
-                
-                if (filteredRules.length === 0) {
-                    themeSections.innerHTML = `
-                        <div class="empty-state">
-                            <p>未找到匹配的规则</p>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                // 遍历每个主题创建分组
-                Object.keys(rulesByTheme).sort().forEach(theme => {
-                    const themeSection = document.createElement('div');
-                    themeSection.className = 'theme-section';
-                    
-                    const themeRules = rulesByTheme[theme];
-                    themeSection.innerHTML = `
-                        <h3>${theme} (${themeRules.length})</h3>
-                        <div class="rule-list" id="rule-list-${theme.replace(/\s+/g, '-')}"></div>
-                    `;
-                    
-                    themeSections.appendChild(themeSection);
-                    
-                    // 生成规则卡片
-                    const ruleList = themeSection.querySelector('.rule-list');
-                    themeRules.forEach(rule => {
-                        renderRuleCard(rule, ruleList);
-                    });
-                });
-            } catch (error) {
-                showToast('搜索失败：' + error.message);
-            }
-        }
-
-        // 添加搜索输入框的键盘事件监听
-        document.getElementById('rule-search').addEventListener('keyup', (e) => {
-            if (e.key === 'Enter') {
-                searchRules();
-            }
-        });
-    </script>
+    <script src="js/app.js"></script>
 </body>
 
 </html>

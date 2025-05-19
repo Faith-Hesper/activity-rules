@@ -82,6 +82,52 @@ textarea:focus {
 }
 
 /* 规则卡片样式 */
+.rule-item,
+.activity-item {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* 活动卡片专属样式 */
+.activity-item {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+}
+
+.activity-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.activity-time {
+    color: var(--text-secondary);
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .activity-item {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+    
+    .activity-status {
+        position: static;
+        margin-bottom: 8px;
+    }
+}
+
 .rule-item {
     background: var(--card-bg);
     border-radius: 8px;
@@ -393,6 +439,12 @@ input:focus, select:focus {
 .theme-tag.active {
     background-color: var(--primary-color);
     color: white;
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+}
+
+.theme-tag {
+    transition: all 0.2s ease;
 }
 
 .rule-list {
@@ -460,4 +512,4 @@ input:focus, select:focus {
 
 .search-button:hover {
     background-color: var(--primary-hover);
-} 
+}
