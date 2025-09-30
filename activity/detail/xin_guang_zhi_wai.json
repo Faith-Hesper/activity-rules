@@ -1,14 +1,13 @@
 {
-  "theme": "星光之外",
+  "theme": "星光之外1",
   "startTime": "2025-05-23 12:00.00",
   "endTime": "2025-05-30 00:00:00",
-  "enable": false,
   "activities": [
     {
-      "type": "14",
+      "type": "nocturnal_astrolabe",
       "name": "永夜星盘",
       "secondType": "新模块",
-      "version": "新",
+      "version": 1,
       "location": 1,
       "rule": [
         {
@@ -21,7 +20,7 @@
       "type": "Leaderboard",
       "name": "永夜积分排行榜",
       "secondType": "排行榜",
-      "version": "新",
+      "version": 1,
       "location": 2,
       "rule": [
         {
